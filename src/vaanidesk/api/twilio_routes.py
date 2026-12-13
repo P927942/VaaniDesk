@@ -64,9 +64,11 @@ async def media_stream(ws: WebSocket) -> None:
     if sec.demo_access_code and not hmac.compare_digest(
         str(transport.params.get("access_code", "")), sec.demo_access_code
     ):
+        log.warning("call refused: wrong access code", extra={"call_id": transport.call_id})
         await ws.close(code=4401, reason="wrong access code")
         return
     if active_calls(ws.app) >= sec.max_active_calls:
+        log.warning("call refused: too many active calls", extra={"call_id": transport.call_id})
         await ws.close(code=4429, reason="too many active calls")
         return
     orchestrator = services.build_call(transport)

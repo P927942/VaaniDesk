@@ -146,6 +146,7 @@ class CallOrchestrator:
             await self._shutdown()
 
     async def _shutdown(self) -> None:
+        self._stop = True  # a call that crashed must not count as active
         if self.response:
             await self._cancel_response(rollback=False, clear_audio=False)
         if self._eot_task:
