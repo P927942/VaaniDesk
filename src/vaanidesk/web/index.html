@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VaaniDesk · Voice AI Receptionist</title>
+<style>
+  :root {
+    --bg: #0f1115; --panel: #171a21; --line: #262b36; --text: #e8eaef; --muted: #8b93a7;
+    --accent: #6c8cff; --accent-soft: rgba(108,140,255,.14); --good: #3ecf8e; --warn: #f5a524; --bad: #f05252;
+    --user: #1f2a44; --agent: #1b2a24;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+  header { display: flex; align-items: center; gap: 12px; padding: 16px 24px; border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 18px; margin: 0; }
+  header .sub { color: var(--muted); font-size: 13px; }
+  main { display: grid; grid-template-columns: 320px 1fr 360px; gap: 16px; padding: 16px 24px; height: calc(100vh - 66px); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; overflow: auto; }
+  .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 12px; }
+  label { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+  input { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+  button { width: 100%; padding: 12px; margin-top: 12px; border: 0; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; }
+  #callBtn.start { background: var(--good); color: #062014; }
+  #callBtn.end { background: var(--bad); color: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+  .status { display: flex; align-items: center; gap: 8px; margin-top: 16px; font-weight: 600; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); }
+  .dot.live { background: var(--good); box-shadow: 0 0 0 4px rgba(62,207,142,.2); }
+  .meter { height: 6px; border-radius: 3px; background: var(--line); margin-top: 8px; overflow: hidden; }
+  .meter > div { height: 100%; width: 0; background: var(--accent); transition: width .08s; }
+  .pills { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .pill { padding: 4px 10px; border-radius: 999px; font-size: 12px; background: var(--line); color: var(--muted); }
+  .pill.on { background: var(--accent-soft); color: var(--accent); }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+  .stat { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  .stat b { display: block; font-size: 18px; }
+  .stat span { color: var(--muted); font-size: 12px; }
+  .hint { color: var(--muted); font-size: 12px; margin-top: 16px; }
+  #transcript { display: flex; flex-direction: column; gap: 10px; }
+  .msg { max-width: 80%; padding: 10px 12px; border-radius: 12px; white-space: pre-wrap; }
+  .msg.user { align-self: flex-end; background: var(--user); border-bottom-right-radius: 4px; }
+  .msg.assistant { align-self: flex-start; background: var(--agent); border-bottom-left-radius: 4px; }
+  .msg .who { display: block; font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+  .msg.interrupted { border: 1px dashed var(--warn); }
+  .empty { color: var(--muted); text-align: center; margin-top: 40px; }
+  .right { display: flex; flex-direction: column; gap: 16px; overflow: auto; }
+  .right .card { overflow: visible; }
+  .big { font-size: 32px; font-weight: 700; }
+  .big small { font-size: 14px; color: var(--muted); font-weight: 400; }
+  .bar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; margin: 10px 0 6px; background: var(--line); }
+  .bar > div { height: 100%; }
+  .legend { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; font-size: 12px; color: var(--muted); }
+  .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  td, th { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; }
+  .ok { color: var(--good); } .err { color: var(--bad); } .wait { color: var(--warn); }
+  @media (max-width: 1100px) { main { grid-template-columns: 1fr; height: auto; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>VaaniDesk</h1>
+  <span class="sub">Real-time Hinglish voice AI receptionist · Sunrise Clinic</span>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Call</h2>
+    <label for="phone">Your phone number (used for finding bookings)</label>
+    <input id="phone" value="+919812345678">
+    <label for="code" style="margin-top:10px">Access code (only if the demo owner set one)</label>
+    <input id="code" type="password" placeholder="optional">
+    <button id="callBtn" class="start">Start call</button>
+    <div class="status"><span id="dot" class="dot"></span><span id="statusText">Not connected</span></div>
+    <label style="margin-top:12px">Microphone level</label>
+    <div class="meter"><div id="micLevel"></div></div>
+    <div class="pills">
+      <span id="pillAgent" class="pill">Vaani speaking</span>
+      <span id="pillUser" class="pill">You speaking</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="statDuration">0s</b><span>Call time</span></div>
+      <div class="stat"><b id="statTurns">0</b><span>Turns</span></div>
+      <div class="stat"><b id="statInterrupts">0</b><span>Interruptions</span></div>
+      <div class="stat"><b id="statBackchannels">0</b><span>“Haan” ignored</span></div>
+    </div>
+    <p class="hint">Use headphones so Vaani doesn't hear itself. Try: “Mujhe kal shaam doctor ka appointment chahiye”, then interrupt it mid-sentence.</p>
+  </section>
+
+  <section class="card">
+    <h2>Live transcript</h2>
+    <div id="transcript"><p class="empty">Start a call and say hello.</p></div>
+  </section>
+
+  <section class="right">
+    <div class="card">
+      <h2>Last reply latency</h2>
+      <div class="big" id="v2v">–<small> ms</small></div>
+      <div class="bar" id="stageBar"></div>
+      <div class="legend" id="stageLegend"></div>
+    </div>
+    <div class="card">
+      <h2>Tool calls</h2>
+      <table><thead><tr><th>Tool</th><th>Result</th><th>ms</th></tr></thead><tbody id="tools"></tbody></table>
+    </div>
+    <div class="card">
+      <h2>Appointments</h2>
+      <table><thead><tr><th>Patient</th><th>Doctor</th><th>When</th><th></th></tr></thead><tbody id="appts"></tbody></table>
+    </div>
+  </section>
+</main>
+
+<script>
+// ---------------------------------------------------------------- G.711 mu-law (same algorithm as the server)
+const MULAW_DECODE = new Float32Array(256);
+for (let i = 0; i < 256; i++) {
+  const u = ~i & 0xff, sign = u & 0x80, exp = (u >> 4) & 7, man = u & 0x0f;
+  const s = (((man << 3) + 0x84) << exp) - 0x84;
+  MULAW_DECODE[i] = (sign ? -s : s) / 32768;
+}
+function mulawEncode(x) {               // x: float in [-1, 1]
+  let s = Math.max(-1, Math.min(1, x)) * 32767 | 0;
+  const sign = s < 0 ? 0x80 : 0;
+  if (s < 0) s = -s;
+  s = Math.min(s, 32635) + 0x84;
+  let exp = 7;
+  for (let mask = 0x4000; (s & mask) === 0 && exp > 0; exp--, mask >>= 1) {}
+  const man = (s >> (exp + 3)) & 0x0f;
+  return ~(sign | (exp << 4) | man) & 0xff;
+}
+
+// ---------------------------------------------------------------- mic resampler: device rate -> 8 kHz (box filter)
+class Downsampler {
+  constructor(inRate) { this.step = inRate / 8000; this.tail = new Float32Array(0); this.pos = 0; }
+  process(x) {
+    const buf = new Float32Array(this.tail.length + x.length);
+    buf.set(this.tail); buf.set(x, this.tail.length);
+    const out = [];
+    let p = this.pos;
+    while (p + this.step <= buf.length) {
+      const a = Math.floor(p), b = Math.floor(p + this.step);
+      let sum = 0; for (let i = a; i < b; i++) sum += buf[i];
+      out.push(sum / Math.max(b - a, 1));
+      p += this.step;
+    }
+    const keep = Math.floor(p);
+    this.tail = buf.slice(keep); this.pos = p - keep;
+    return out;
+  }
+}
+
+// ---------------------------------------------------------------- call state
+const FRAME = 160;  // 20 ms at 8 kHz, like Twilio
+let ws = null, ctx = null, stream = null, workletNode = null, down = null;
+let streamSid = "", callSid = "", pendingSamples = [];
+let playHead = 0;                              // AudioContext time when queued agent audio finishes
+const sources = new Set();                     // scheduled playback buffers
+const pendingMarks = new Map();                // mark name -> timer
+let pollTimer = null, apptTimer = null;
+
+const $ = id => document.getElementById(id);
+function send(obj) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(obj)); }
+function b64(bytes) { let s = ""; for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s); }
+
+function setStatus(text, live) { $("statusText").textContent = text; $("dot").className = "dot" + (live ? " live" : ""); }
+
+// ---------------------------------------------------------------- playback with Twilio-style marks
+function playUlaw(bytes) {
+  const buf = ctx.createBuffer(1, bytes.length, 8000);
+  const ch = buf.getChannelData(0);
+  for (let i = 0; i < bytes.length; i++) ch[i] = MULAW_DECODE[bytes[i]];
+  const src = ctx.createBufferSource();
+  src.buffer = buf; src.connect(ctx.destination);
+  const t = Math.max(ctx.currentTime + 0.03, playHead);
+  src.start(t); playHead = t + buf.duration;
+  sources.add(src); src.onended = () => sources.delete(src);
+}
+function onMark(name) {
+  // Echo the mark only once everything queued before it has actually played.
+  const delayMs = Math.max(0, playHead - ctx.currentTime) * 1000;
+  const timer = setTimeout(() => { pendingMarks.delete(name); send({ event: "mark", streamSid, mark: { name } }); }, delayMs);
+  pendingMarks.set(name, timer);
+}
+function onClear() {
+  // Barge-in: drop queued audio immediately; Twilio echoes cleared marks right away.
+  sources.forEach(s => { try { s.stop(); } catch (e) {} });
+  sources.clear(); playHead = 0;
+  for (const [name, timer] of pendingMarks) { clearTimeout(timer); send({ event: "mark", streamSid, mark: { name } }); }
+  pendingMarks.clear();
+}
+
+// ---------------------------------------------------------------- start / end call
+async function startCall() {
+  $("callBtn").disabled = true;
+  setStatus("Requesting microphone…", false);
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+  } catch (e) {
+    setStatus("Microphone blocked: allow it in the address bar", false); $("callBtn").disabled = false; return;
+  }
+  ctx = new AudioContext();
+  const code = `class Cap extends AudioWorkletProcessor { process(inputs) { const c = inputs[0] && inputs[0][0]; if (c) this.port.postMessage(c.slice(0)); return true; } } registerProcessor('cap', Cap);`;
+  await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([code], { type: "application/javascript" })));
+  const src = ctx.createMediaStreamSource(stream);
+  workletNode = new AudioWorkletNode(ctx, "cap");
+  const mute = ctx.createGain(); mute.gain.value = 0;
+  src.connect(workletNode); workletNode.connect(mute); mute.connect(ctx.destination);
+  down = new Downsampler(ctx.sampleRate);
+
+  streamSid = "MZ" + crypto.randomUUID().replace(/-/g, "");
+  callSid = "CA-web-" + crypto.randomUUID().slice(0, 8);
+  const proto = location.protocol === "https:" ? "wss" : "ws";
+  ws = new WebSocket(`${proto}://${location.host}/media`);
+
+  ws.onopen = () => {
+    send({ event: "connected", protocol: "Call", version: "1.0.0" });
+    send({ event: "start", streamSid, start: { streamSid, callSid, customParameters: { caller: $("phone").value.trim(), access_code: $("code").value.trim() },
+           mediaFormat: { encoding: "audio/x-mulaw", sampleRate: 8000, channels: 1 } } });
+    setStatus("Live · speak now", true);
+    $("transcript").innerHTML = '<p class="empty">Listening…</p>';
+    $("callBtn").textContent = "End call"; $("callBtn").className = "end"; $("callBtn").disabled = false;
+    pollTimer = setInterval(pollLive, 600);
+  };
+  ws.onmessage = ev => {
+    const msg = JSON.parse(ev.data);
+    if (msg.event === "media") {
+      const raw = atob(msg.media.payload); const bytes = new Uint8Array(raw.length);
+      for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+      playUlaw(bytes);
+    } else if (msg.event === "mark") onMark(msg.mark.name);
+    else if (msg.event === "clear") onClear();
+  };
+  ws.onclose = e => cleanup(
+    e.code === 4401 ? "Wrong access code" :
+    e.code === 4429 ? "Too many people are calling right now. Try again in a minute." : "Call ended");
+  ws.onerror = () => cleanup("Could not reach the server. Is it running?");
+
+  workletNode.port.onmessage = e => {
+    const x = e.data;
+    let sum = 0; for (let i = 0; i < x.length; i++) sum += x[i] * x[i];
+    $("micLevel").style.width = Math.min(100, Math.sqrt(sum / x.length) * 400) + "%";
+    if (!ws || ws.readyState !== 1) return;
+    pendingSamples.push(...down.process(x));
+    while (pendingSamples.length >= FRAME) {
+      const frame = pendingSamples.splice(0, FRAME);
+      const bytes = new Uint8Array(FRAME);
+      for (let i = 0; i < FRAME; i++) bytes[i] = mulawEncode(frame[i]);
+      send({ event: "media", streamSid, media: { track: "inbound", payload: b64(bytes) } });
+    }
+  };
+}
+
+function endCall() { send({ event: "stop", streamSid }); if (ws) ws.close(); }
+
+function cleanup(text) {
+  if (!ws && !stream) return;  // already cleaned up (onerror is followed by onclose)
+  if (pollTimer) { clearInterval(pollTimer); pollTimer = null; setTimeout(pollLive, 800); }
+  onClear();
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  if (ctx) ctx.close();
+  ws = null; ctx = null; stream = null; pendingSamples = [];
+  setStatus(text, false);
+  $("micLevel").style.width = "0";
+  $("callBtn").textContent = "Start call"; $("callBtn").className = "start"; $("callBtn").disabled = false;
+  $("pillAgent").className = "pill"; $("pillUser").className = "pill";
+}
+
+$("callBtn").onclick = () => (ws ? endCall() : startCall());
+
+// ---------------------------------------------------------------- live panels
+const STAGES = [["endpointing", "End of speech", "#6c8cff"], ["eot_wait", "Turn check", "#a78bfa"],
+                ["llm_ttft", "LLM first token", "#f5a524"], ["first_chunk", "First sentence", "#38bdf8"],
+                ["tts_ttfb", "TTS first audio", "#3ecf8e"]];
+
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+
+function renderTranscript(items) {
+  const box = $("transcript");
+  if (!items.length) return;
+  const atBottom = box.parentElement.scrollTop + box.parentElement.clientHeight >= box.parentElement.scrollHeight - 40;
+  box.innerHTML = "";
+  for (const m of items) {
+    const div = el("div", `msg ${m.role}${m.interrupted ? " interrupted" : ""}`);
+    div.appendChild(el("span", "who", m.role === "user" ? "You" : (m.interrupted ? "Vaani (interrupted)" : "Vaani")));
+    div.appendChild(document.createTextNode(m.text || "…"));
+    box.appendChild(div);
+  }
+  if (atBottom) box.parentElement.scrollTop = box.parentElement.scrollHeight;
+}
+
+function renderLatency(turns) {
+  const last = [...turns].reverse().find(t => t.voice_to_voice_ms != null);
+  if (!last) return;
+  $("v2v").innerHTML = `${Math.round(last.voice_to_voice_ms)}<small> ms · turn ${last.turn}${last.used_tools ? " · used tools" : ""}</small>`;
+  const total = STAGES.reduce((s, [k]) => s + (last.stages_ms[k] || 0), 0) || 1;
+  $("stageBar").innerHTML = ""; $("stageLegend").innerHTML = "";
+  for (const [k, label, color] of STAGES) {
+    const v = last.stages_ms[k];
+    const seg = el("div"); seg.style.width = `${((v || 0) / total) * 100}%`; seg.style.background = color; seg.title = label;
+    $("stageBar").appendChild(seg);
+    const name = el("span"); const sw = el("i"); sw.style.background = color; name.appendChild(sw); name.appendChild(document.createTextNode(label));
+    $("stageLegend").appendChild(name); $("stageLegend").appendChild(el("span", "", v == null ? "–" : `${Math.round(v)} ms`));
+  }
+}
+
+function renderTools(tools) {
+  const body = $("tools"); body.innerHTML = "";
+  for (const t of [...tools].reverse()) {
+    const tr = el("tr");
+    tr.appendChild(el("td", "", t.name));
+    const blocked = !t.ok && JSON.stringify(t.result || {}).includes("NOT EXECUTED");
+    tr.appendChild(el("td", t.ok ? "ok" : (blocked ? "wait" : "err"), t.ok ? "ok" : (blocked ? "needs confirmation" : "error")));
+    tr.appendChild(el("td", "", Math.round(t.ms)));
+    body.appendChild(tr);
+  }
+}
+
+async function pollLive() {
+  if (!callSid) return;
+  try {
+    const r = await fetch(`/api/live/${encodeURIComponent(callSid)}`);
+    if (!r.ok) return;
+    const s = await r.json();
+    renderTranscript(s.transcript); renderLatency(s.turns); renderTools(s.tools);
+    $("statDuration").textContent = `${Math.round(s.duration_s)}s`;
+    $("statTurns").textContent = s.turns.length;
+    $("statInterrupts").textContent = s.interruptions;
+    $("statBackchannels").textContent = s.backchannels_ignored;
+    $("pillAgent").className = "pill" + (s.agent_speaking ? " on" : "");
+    $("pillUser").className = "pill" + (s.user_speaking ? " on" : "");
+  } catch (e) {}
+}
+
+async function pollAppointments() {
+  try {
+    const r = await fetch("/api/appointments"); if (!r.ok) return;
+    const rows = await r.json(); const body = $("appts"); body.innerHTML = "";
+    if (!rows.length) { const tr = el("tr"); const td = el("td", "", "No appointments yet"); td.colSpan = 4; tr.appendChild(td); body.appendChild(tr); return; }
+    for (const a of rows) {
+      const tr = el("tr");
+      tr.appendChild(el("td", "", a.patient_name)); tr.appendChild(el("td", "", a.doctor_name));
+      tr.appendChild(el("td", "", a.spoken_time)); tr.appendChild(el("td", a.status === "booked" ? "ok" : "err", a.status));
+      body.appendChild(tr);
+    }
+  } catch (e) {}
+}
+pollAppointments(); apptTimer = setInterval(pollAppointments, 3000);
+</script>
+</body>
+</html>

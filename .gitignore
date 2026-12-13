@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+runs/
+
+evals/reports/*
+!evals/reports/.gitkeep
+loadtest/audio/*.wav

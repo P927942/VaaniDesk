@@ -1,0 +1,40 @@
+name: Sunrise Multispeciality Clinic
+short_name: Sunrise Clinic
+agent_name: Vaani
+timezone: Asia/Kolkata
+address: "2nd Floor, Lotus Plaza, MG Road, Pune 411001"
+phone: "+91 20 4000 1234"
+slot_minutes: 30
+booking_horizon_days: 14
+
+# Opening hours per weekday (mon..sun). Empty list = closed.
+hours:
+  mon: [["10:00", "13:00"], ["16:00", "20:00"]]
+  tue: [["10:00", "13:00"], ["16:00", "20:00"]]
+  wed: [["10:00", "13:00"], ["16:00", "20:00"]]
+  thu: [["10:00", "13:00"], ["16:00", "20:00"]]
+  fri: [["10:00", "13:00"], ["16:00", "20:00"]]
+  sat: [["10:00", "14:00"]]
+  sun: []
+
+doctors:
+  - id: dr_mehta
+    name: Dr. Anjali Mehta
+    specialty: general physician
+    days: [mon, tue, wed, thu, fri, sat]
+    fee_inr: 500
+  - id: dr_rao
+    name: Dr. Vikram Rao
+    specialty: dermatologist
+    days: [mon, wed, fri]
+    fee_inr: 800
+  - id: dr_khan
+    name: Dr. Sana Khan
+    specialty: pediatrician
+    days: [tue, thu, sat]
+    fee_inr: 700
+  - id: dr_iyer
+    name: Dr. Ramesh Iyer
+    specialty: orthopedic
+    days: [mon, thu]
+    fee_inr: 900

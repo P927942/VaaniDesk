@@ -1,0 +1,73 @@
+# VaaniDesk runtime configuration. Secrets live in .env, never here.
+
+business_profile: configs/business/clinic.yaml
+system_prompt: configs/prompts/system_prompt.md
+eot_prompt: configs/prompts/eot_classifier.md
+knowledge_index: data/index/kb_index.json
+runs_dir: runs
+
+audio:
+  sample_rate: 8000          # Twilio media streams are 8 kHz mu-law
+  frame_ms: 20
+
+stt:
+  provider: deepgram
+  model: nova-3
+  language: multi            # multilingual code-switching (Hindi + English)
+  endpointing_ms: 250        # silence before Deepgram marks speech_final
+  utterance_end_ms: 1000
+  keepalive_s: 5
+
+llm:
+  provider: openai           # openai | gemini   (or set LLM_PROVIDER in .env)
+  model: gpt-4o-mini                     # used when provider = openai
+  embedding_model: text-embedding-3-small
+  gemini_model: gemini-3.5-flash-lite         # used when provider = gemini - check AI Studio for current names
+  gemini_embedding_model: gemini-embedding-001
+  reasoning_effort: low     # e.g. "low" - reasoning models think before the first token, which adds latency
+  temperature: 0.3
+  max_tokens: 220
+  max_tool_rounds: 4
+  request_timeout_s: 15
+
+tts:
+  provider: cartesia
+  model: sonic-latest
+  voice_id: "db6b0ed5-d5d3-463d-ae85-518a07d3c2b4"   # pick a multilingual (Hindi/English) voice
+  cartesia_version: "2024-11-13"
+  default_language: en
+
+vad:
+  backend: energy            # energy | silero
+  start_ms: 120              # continuous speech needed to emit SPEECH_START
+  stop_ms: 400               # continuous silence needed to emit SPEECH_END
+  energy_threshold_db: -38
+  silero_threshold: 0.5
+
+turn:
+  eot_mode: heuristic        # heuristic | llm
+  complete_wait_ms: 60       # grace after a "complete" utterance
+  incomplete_wait_ms: 900    # extra wait when the caller trails off ("I want to book for...")
+  llm_eot_timeout_ms: 350
+
+barge_in:
+  min_speech_ms: 250         # ignore coughs / clicks shorter than this
+  confirm_words: 2           # words needed to confirm an interruption
+  force_after_ms: 900        # interrupt on sustained speech even with no transcript yet
+
+conversation:
+  greeting: "Namaste! Sunrise Clinic, main Vaani bol rahi hoon. How can I help you today?"
+  silence_reprompt_s: 9
+  max_reprompts: 2
+  max_call_s: 600
+  filler_phrases:
+    en: ["One moment, let me check.", "Sure, checking that for you."]
+    hi: ["एक second, मैं check करती हूँ।", "ज़रूर, अभी देखती हूँ।"]
+
+cost:                        # USD unit prices - update to your current contracts
+  stt_per_min: 0.0077
+  llm_input_per_1m: 0.15
+  llm_output_per_1m: 0.60
+  tts_per_1k_chars: 0.065
+  telephony_per_min: 0.0085
+  usd_to_inr: 88.0

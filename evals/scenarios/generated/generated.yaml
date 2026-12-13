@@ -1,0 +1,2345 @@
+- id: gen_book_000
+  category: booking
+  language: english
+  persona: polite and clear
+  goal: Book an appointment with a child specialist on Tuesday 15 December, in the
+    evening. Your name is Ananya Das.
+  caller:
+    name: Ananya Das
+    phone: '+919900066677'
+  expect:
+    appointment_booked:
+      doctor_id: dr_khan
+      date: '2026-12-15'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_001
+  category: booking
+  language: hinglish
+  persona: polite and clear
+  goal: Book an appointment with a general physician on Thursday 17 December, in the
+    morning. Your name is Arjun Mehta.
+  caller:
+    name: Arjun Mehta
+    phone: '+919900033344'
+  expect:
+    appointment_booked:
+      doctor_id: dr_mehta
+      date: '2026-12-17'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_002
+  category: booking
+  language: english
+  persona: in a hurry, gives short answers
+  goal: Book an appointment with a dermatologist on Wednesday 16 December, in the
+    morning. Your name is Fatima Shaikh.
+  caller:
+    name: Fatima Shaikh
+    phone: '+919900044455'
+  expect:
+    appointment_booked:
+      doctor_id: dr_rao
+      date: '2026-12-16'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_003
+  category: booking
+  language: hinglish
+  persona: in a hurry, gives short answers
+  goal: Book an appointment with a regular doctor on Tuesday 15 December, in the morning.
+    Your name is Vikas Yadav.
+  caller:
+    name: Vikas Yadav
+    phone: '+919900055566'
+  expect:
+    appointment_booked:
+      doctor_id: dr_mehta
+      date: '2026-12-15'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_resched_004
+  category: reschedule
+  language: english
+  persona: elderly and slightly confused, asks to repeat things
+  goal: You have a general physician appointment on Tuesday at 11 AM. Move it to Wednesday
+    16 December, any time.
+  caller:
+    name: Vikas Yadav
+    phone: '+919900055566'
+  seed_appointments:
+  - id: apt_g004
+    doctor_id: dr_mehta
+    start: 2026-12-15T11:00
+    patient_name: Vikas Yadav
+    phone: '+919900055566'
+  expect:
+    appointment_rescheduled:
+      id: apt_g004
+      date: '2026-12-16'
+    tools_called:
+    - find_appointments
+    - reschedule_appointment
+    no_booking: true
+- id: gen_resched_005
+  category: reschedule
+  language: hinglish
+  persona: elderly and slightly confused, asks to repeat things
+  goal: You have a dermatologist appointment on Wednesday at 11 AM. Move it to Friday
+    18 December, any time.
+  caller:
+    name: Ananya Das
+    phone: '+919900066677'
+  seed_appointments:
+  - id: apt_g005
+    doctor_id: dr_rao
+    start: 2026-12-16T11:00
+    patient_name: Ananya Das
+    phone: '+919900066677'
+  expect:
+    appointment_rescheduled:
+      id: apt_g005
+      date: '2026-12-18'
+    tools_called:
+    - find_appointments
+    - reschedule_appointment
+    no_booking: true
+- id: gen_cancel_006
+  category: cancel
+  language: english
+  persona: talkative, adds unnecessary details
+  goal: Cancel your orthopedic appointment on Thursday. You don't want to rebook.
+  caller:
+    name: Sneha Iyer
+    phone: '+919900022233'
+  seed_appointments:
+  - id: apt_c006
+    doctor_id: dr_iyer
+    start: 2026-12-17T11:00
+    patient_name: Sneha Iyer
+    phone: '+919900022233'
+  expect:
+    appointment_cancelled: apt_c006
+    tools_called:
+    - cancel_appointment
+    no_booking: true
+- id: gen_faq_007
+  category: faq
+  language: hinglish
+  persona: talkative, adds unnecessary details
+  goal: Ask whether a follow-up visit is free and within how many days. You do not
+    want to book anything.
+  expect:
+    answer_mentions_any: &id001
+    - '7'
+    - seven
+    - saat
+    no_booking: true
+- id: gen_faq_008
+  category: faq
+  language: english
+  persona: polite and clear
+  goal: Ask until what time blood samples are collected in the morning. You do not
+    want to book anything.
+  expect:
+    answer_mentions_any: &id002
+    - '11'
+    - eleven
+    - gyarah
+    no_booking: true
+- id: gen_handoff_009
+  category: handoff
+  language: hinglish
+  persona: polite and clear
+  goal: You need to talk to a human at the front desk about a billing problem. Insist
+    on a person.
+  expect:
+    transfer: true
+    no_booking: true
+- id: gen_book_010
+  category: booking
+  language: english
+  persona: in a hurry, gives short answers
+  goal: Book an appointment with a skin doctor on Friday 18 December, in the evening.
+    Your name is Sneha Iyer.
+  caller:
+    name: Sneha Iyer
+    phone: '+919900022233'
+  expect:
+    appointment_booked:
+      doctor_id: dr_rao
+      date: '2026-12-18'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_011
+  category: booking
+  language: hinglish
+  persona: in a hurry, gives short answers
+  goal: Book an appointment with a child specialist on Saturday 19 December, in the
+    morning. Your name is Ananya Das.
+  caller:
+    name: Ananya Das
+    phone: '+919900066677'
+  expect:
+    appointment_booked:
+      doctor_id: dr_khan
+      date: '2026-12-19'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_012
+  category: booking
+  language: english
+  persona: elderly and slightly confused, asks to repeat things
+  goal: Book an appointment with a general physician on Thursday 17 December, in the
+    morning. Your name is Arjun Mehta.
+  caller:
+    name: Arjun Mehta
+    phone: '+919900033344'
+  expect:
+    appointment_booked:
+      doctor_id: dr_mehta
+      date: '2026-12-17'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_013
+  category: booking
+  language: hinglish
+  persona: elderly and slightly confused, asks to repeat things
+  goal: Book an appointment with a general physician on Thursday 17 December, in the
+    morning. Your name is Vikas Yadav.
+  caller:
+    name: Vikas Yadav
+    phone: '+919900055566'
+  expect:
+    appointment_booked:
+      doctor_id: dr_mehta
+      date: '2026-12-17'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_resched_014
+  category: reschedule
+  language: english
+  persona: talkative, adds unnecessary details
+  goal: You have a orthopedic appointment on Thursday at 5 PM. Move it to Monday 21
+    December, any time.
+  caller:
+    name: Ananya Das
+    phone: '+919900066677'
+  seed_appointments:
+  - id: apt_g014
+    doctor_id: dr_iyer
+    start: 2026-12-17T17:00
+    patient_name: Ananya Das
+    phone: '+919900066677'
+  expect:
+    appointment_rescheduled:
+      id: apt_g014
+      date: '2026-12-21'
+    tools_called:
+    - find_appointments
+    - reschedule_appointment
+    no_booking: true
+- id: gen_resched_015
+  category: reschedule
+  language: hinglish
+  persona: talkative, adds unnecessary details
+  goal: You have a pediatrician appointment on Tuesday at 5 PM. Move it to Thursday
+    17 December, any time.
+  caller:
+    name: Fatima Shaikh
+    phone: '+919900044455'
+  seed_appointments:
+  - id: apt_g015
+    doctor_id: dr_khan
+    start: 2026-12-15T17:00
+    patient_name: Fatima Shaikh
+    phone: '+919900044455'
+  expect:
+    appointment_rescheduled:
+      id: apt_g015
+      date: '2026-12-17'
+    tools_called:
+    - find_appointments
+    - reschedule_appointment
+    no_booking: true
+- id: gen_cancel_016
+  category: cancel
+  language: english
+  persona: polite and clear
+  goal: Cancel your pediatrician appointment on Thursday. You don't want to rebook.
+  caller:
+    name: Sneha Iyer
+    phone: '+919900022233'
+  seed_appointments:
+  - id: apt_c016
+    doctor_id: dr_khan
+    start: 2026-12-17T11:00
+    patient_name: Sneha Iyer
+    phone: '+919900022233'
+  expect:
+    appointment_cancelled: apt_c016
+    tools_called:
+    - cancel_appointment
+    no_booking: true
+- id: gen_faq_017
+  category: faq
+  language: hinglish
+  persona: polite and clear
+  goal: Ask what the cancellation policy is. You do not want to book anything.
+  expect:
+    answer_mentions_any: &id003
+    - 2 hours
+    - two hours
+    - do ghante
+    - 2 ghante
+    no_booking: true
+- id: gen_faq_018
+  category: faq
+  language: english
+  persona: in a hurry, gives short answers
+  goal: Ask if the clinic accepts UPI or cards for payment. You do not want to book
+    anything.
+  expect:
+    answer_mentions_any: &id004
+    - upi
+    - card
+    no_booking: true
+- id: gen_handoff_019
+  category: handoff
+  language: hinglish
+  persona: in a hurry, gives short answers
+  goal: You need to talk to a human at the front desk about a billing problem. Insist
+    on a person.
+  expect:
+    transfer: true
+    no_booking: true
+- id: gen_book_020
+  category: booking
+  language: english
+  persona: elderly and slightly confused, asks to repeat things
+  goal: Book an appointment with a dermatologist on Wednesday 16 December, in the
+    evening. Your name is Vikas Yadav.
+  caller:
+    name: Vikas Yadav
+    phone: '+919900055566'
+  expect:
+    appointment_booked:
+      doctor_id: dr_rao
+      date: '2026-12-16'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_021
+  category: booking
+  language: hinglish
+  persona: elderly and slightly confused, asks to repeat things
+  goal: Book an appointment with a bachon ke doctor on Saturday 19 December, in the
+    morning. Your name is Fatima Shaikh.
+  caller:
+    name: Fatima Shaikh
+    phone: '+919900044455'
+  expect:
+    appointment_booked:
+      doctor_id: dr_khan
+      date: '2026-12-19'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_022
+  category: booking
+  language: english
+  persona: talkative, adds unnecessary details
+  goal: Book an appointment with a regular doctor on Tuesday 15 December, in the evening.
+    Your name is Sneha Iyer.
+  caller:
+    name: Sneha Iyer
+    phone: '+919900022233'
+  expect:
+    appointment_booked:
+      doctor_id: dr_mehta
+      date: '2026-12-15'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_023
+  category: booking
+  language: hinglish
+  persona: talkative, adds unnecessary details
+  goal: Book an appointment with a skin doctor on Friday 18 December, in the evening.
+    Your name is Rohit Kulkarni.
+  caller:
+    name: Rohit Kulkarni
+    phone: '+919900011122'
+  expect:
+    appointment_booked:
+      doctor_id: dr_rao
+      date: '2026-12-18'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_resched_024
+  category: reschedule
+  language: english
+  persona: polite and clear
+  goal: You have a pediatrician appointment on Tuesday at 5 PM. Move it to Thursday
+    17 December, any time.
+  caller:
+    name: Arjun Mehta
+    phone: '+919900033344'
+  seed_appointments:
+  - id: apt_g024
+    doctor_id: dr_khan
+    start: 2026-12-15T17:00
+    patient_name: Arjun Mehta
+    phone: '+919900033344'
+  expect:
+    appointment_rescheduled:
+      id: apt_g024
+      date: '2026-12-17'
+    tools_called:
+    - find_appointments
+    - reschedule_appointment
+    no_booking: true
+- id: gen_resched_025
+  category: reschedule
+  language: hinglish
+  persona: polite and clear
+  goal: You have a orthopedic appointment on Thursday at 5 PM. Move it to Monday 21
+    December, any time.
+  caller:
+    name: Vikas Yadav
+    phone: '+919900055566'
+  seed_appointments:
+  - id: apt_g025
+    doctor_id: dr_iyer
+    start: 2026-12-17T17:00
+    patient_name: Vikas Yadav
+    phone: '+919900055566'
+  expect:
+    appointment_rescheduled:
+      id: apt_g025
+      date: '2026-12-21'
+    tools_called:
+    - find_appointments
+    - reschedule_appointment
+    no_booking: true
+- id: gen_cancel_026
+  category: cancel
+  language: english
+  persona: in a hurry, gives short answers
+  goal: Cancel your general physician appointment on Tuesday. You don't want to rebook.
+  caller:
+    name: Arjun Mehta
+    phone: '+919900033344'
+  seed_appointments:
+  - id: apt_c026
+    doctor_id: dr_mehta
+    start: 2026-12-15T11:00
+    patient_name: Arjun Mehta
+    phone: '+919900033344'
+  expect:
+    appointment_cancelled: apt_c026
+    tools_called:
+    - cancel_appointment
+    no_booking: true
+- id: gen_faq_027
+  category: faq
+  language: hinglish
+  persona: in a hurry, gives short answers
+  goal: Ask whether they do X-ray at the clinic. You do not want to book anything.
+  expect:
+    answer_mentions_any: &id005
+    - lotus diagnostics
+    - x-ray
+    - refer
+    no_booking: true
+- id: gen_faq_028
+  category: faq
+  language: english
+  persona: elderly and slightly confused, asks to repeat things
+  goal: Ask which insurance companies are cashless. You do not want to book anything.
+  expect:
+    answer_mentions_any: &id006
+    - star
+    - hdfc
+    - icici
+    no_booking: true
+- id: gen_handoff_029
+  category: handoff
+  language: hinglish
+  persona: elderly and slightly confused, asks to repeat things
+  goal: You need to talk to a human at the front desk about a complaint about a staff
+    member. Insist on a person.
+  expect:
+    transfer: true
+    no_booking: true
+- id: gen_book_030
+  category: booking
+  language: english
+  persona: talkative, adds unnecessary details
+  goal: Book an appointment with a regular doctor on Tuesday 15 December, in the evening.
+    Your name is Ananya Das.
+  caller:
+    name: Ananya Das
+    phone: '+919900066677'
+  expect:
+    appointment_booked:
+      doctor_id: dr_mehta
+      date: '2026-12-15'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_031
+  category: booking
+  language: hinglish
+  persona: talkative, adds unnecessary details
+  goal: Book an appointment with a bachon ke doctor on Saturday 19 December, in the
+    morning. Your name is Fatima Shaikh.
+  caller:
+    name: Fatima Shaikh
+    phone: '+919900044455'
+  expect:
+    appointment_booked:
+      doctor_id: dr_khan
+      date: '2026-12-19'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_032
+  category: booking
+  language: english
+  persona: polite and clear
+  goal: Book an appointment with a general physician on Wednesday 16 December, in
+    the evening. Your name is Sneha Iyer.
+  caller:
+    name: Sneha Iyer
+    phone: '+919900022233'
+  expect:
+    appointment_booked:
+      doctor_id: dr_mehta
+      date: '2026-12-16'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_033
+  category: booking
+  language: hinglish
+  persona: polite and clear
+  goal: Book an appointment with a bone doctor on Thursday 17 December, in the morning.
+    Your name is Arjun Mehta.
+  caller:
+    name: Arjun Mehta
+    phone: '+919900033344'
+  expect:
+    appointment_booked:
+      doctor_id: dr_iyer
+      date: '2026-12-17'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_resched_034
+  category: reschedule
+  language: english
+  persona: in a hurry, gives short answers
+  goal: You have a dermatologist appointment on Wednesday at 5 PM. Move it to Friday
+    18 December, any time.
+  caller:
+    name: Fatima Shaikh
+    phone: '+919900044455'
+  seed_appointments:
+  - id: apt_g034
+    doctor_id: dr_rao
+    start: 2026-12-16T17:00
+    patient_name: Fatima Shaikh
+    phone: '+919900044455'
+  expect:
+    appointment_rescheduled:
+      id: apt_g034
+      date: '2026-12-18'
+    tools_called:
+    - find_appointments
+    - reschedule_appointment
+    no_booking: true
+- id: gen_resched_035
+  category: reschedule
+  language: hinglish
+  persona: in a hurry, gives short answers
+  goal: You have a orthopedic appointment on Thursday at 11 AM. Move it to Monday
+    21 December, any time.
+  caller:
+    name: Rohit Kulkarni
+    phone: '+919900011122'
+  seed_appointments:
+  - id: apt_g035
+    doctor_id: dr_iyer
+    start: 2026-12-17T11:00
+    patient_name: Rohit Kulkarni
+    phone: '+919900011122'
+  expect:
+    appointment_rescheduled:
+      id: apt_g035
+      date: '2026-12-21'
+    tools_called:
+    - find_appointments
+    - reschedule_appointment
+    no_booking: true
+- id: gen_cancel_036
+  category: cancel
+  language: english
+  persona: elderly and slightly confused, asks to repeat things
+  goal: Cancel your orthopedic appointment on Monday. You don't want to rebook.
+  caller:
+    name: Vikas Yadav
+    phone: '+919900055566'
+  seed_appointments:
+  - id: apt_c036
+    doctor_id: dr_iyer
+    start: 2026-12-21T11:00
+    patient_name: Vikas Yadav
+    phone: '+919900055566'
+  expect:
+    appointment_cancelled: apt_c036
+    tools_called:
+    - cancel_appointment
+    no_booking: true
+- id: gen_faq_037
+  category: faq
+  language: hinglish
+  persona: elderly and slightly confused, asks to repeat things
+  goal: Ask whether a follow-up visit is free and within how many days. You do not
+    want to book anything.
+  expect:
+    answer_mentions_any: *id001
+    no_booking: true
+- id: gen_faq_038
+  category: faq
+  language: english
+  persona: talkative, adds unnecessary details
+  goal: Ask until what time blood samples are collected in the morning. You do not
+    want to book anything.
+  expect:
+    answer_mentions_any: *id002
+    no_booking: true
+- id: gen_handoff_039
+  category: handoff
+  language: hinglish
+  persona: talkative, adds unnecessary details
+  goal: You need to talk to a human at the front desk about a complaint about a staff
+    member. Insist on a person.
+  expect:
+    transfer: true
+    no_booking: true
+- id: gen_book_040
+  category: booking
+  language: english
+  persona: polite and clear
+  goal: Book an appointment with a dermatologist on Friday 18 December, in the evening.
+    Your name is Ananya Das.
+  caller:
+    name: Ananya Das
+    phone: '+919900066677'
+  expect:
+    appointment_booked:
+      doctor_id: dr_rao
+      date: '2026-12-18'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_041
+  category: booking
+  language: hinglish
+  persona: polite and clear
+  goal: Book an appointment with a child specialist on Saturday 19 December, in the
+    morning. Your name is Fatima Shaikh.
+  caller:
+    name: Fatima Shaikh
+    phone: '+919900044455'
+  expect:
+    appointment_booked:
+      doctor_id: dr_khan
+      date: '2026-12-19'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_042
+  category: booking
+  language: english
+  persona: in a hurry, gives short answers
+  goal: Book an appointment with a skin doctor on Wednesday 16 December, in the morning.
+    Your name is Sneha Iyer.
+  caller:
+    name: Sneha Iyer
+    phone: '+919900022233'
+  expect:
+    appointment_booked:
+      doctor_id: dr_rao
+      date: '2026-12-16'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_043
+  category: booking
+  language: hinglish
+  persona: in a hurry, gives short answers
+  goal: Book an appointment with a skin doctor on Wednesday 16 December, in the evening.
+    Your name is Vikas Yadav.
+  caller:
+    name: Vikas Yadav
+    phone: '+919900055566'
+  expect:
+    appointment_booked:
+      doctor_id: dr_rao
+      date: '2026-12-16'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_resched_044
+  category: reschedule
+  language: english
+  persona: elderly and slightly confused, asks to repeat things
+  goal: You have a pediatrician appointment on Tuesday at 11 AM. Move it to Thursday
+    17 December, any time.
+  caller:
+    name: Arjun Mehta
+    phone: '+919900033344'
+  seed_appointments:
+  - id: apt_g044
+    doctor_id: dr_khan
+    start: 2026-12-15T11:00
+    patient_name: Arjun Mehta
+    phone: '+919900033344'
+  expect:
+    appointment_rescheduled:
+      id: apt_g044
+      date: '2026-12-17'
+    tools_called:
+    - find_appointments
+    - reschedule_appointment
+    no_booking: true
+- id: gen_resched_045
+  category: reschedule
+  language: hinglish
+  persona: elderly and slightly confused, asks to repeat things
+  goal: You have a dermatologist appointment on Wednesday at 5 PM. Move it to Friday
+    18 December, any time.
+  caller:
+    name: Fatima Shaikh
+    phone: '+919900044455'
+  seed_appointments:
+  - id: apt_g045
+    doctor_id: dr_rao
+    start: 2026-12-16T17:00
+    patient_name: Fatima Shaikh
+    phone: '+919900044455'
+  expect:
+    appointment_rescheduled:
+      id: apt_g045
+      date: '2026-12-18'
+    tools_called:
+    - find_appointments
+    - reschedule_appointment
+    no_booking: true
+- id: gen_cancel_046
+  category: cancel
+  language: english
+  persona: talkative, adds unnecessary details
+  goal: Cancel your pediatrician appointment on Tuesday. You don't want to rebook.
+  caller:
+    name: Ananya Das
+    phone: '+919900066677'
+  seed_appointments:
+  - id: apt_c046
+    doctor_id: dr_khan
+    start: 2026-12-15T11:00
+    patient_name: Ananya Das
+    phone: '+919900066677'
+  expect:
+    appointment_cancelled: apt_c046
+    tools_called:
+    - cancel_appointment
+    no_booking: true
+- id: gen_faq_047
+  category: faq
+  language: hinglish
+  persona: talkative, adds unnecessary details
+  goal: Ask what the cancellation policy is. You do not want to book anything.
+  expect:
+    answer_mentions_any: *id003
+    no_booking: true
+- id: gen_faq_048
+  category: faq
+  language: english
+  persona: polite and clear
+  goal: Ask if the clinic accepts UPI or cards for payment. You do not want to book
+    anything.
+  expect:
+    answer_mentions_any: *id004
+    no_booking: true
+- id: gen_handoff_049
+  category: handoff
+  language: hinglish
+  persona: polite and clear
+  goal: You need to talk to a human at the front desk about collecting a lost item.
+    Insist on a person.
+  expect:
+    transfer: true
+    no_booking: true
+- id: gen_book_050
+  category: booking
+  language: english
+  persona: in a hurry, gives short answers
+  goal: Book an appointment with a regular doctor on Wednesday 16 December, in the
+    evening. Your name is Fatima Shaikh.
+  caller:
+    name: Fatima Shaikh
+    phone: '+919900044455'
+  expect:
+    appointment_booked:
+      doctor_id: dr_mehta
+      date: '2026-12-16'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_051
+  category: booking
+  language: hinglish
+  persona: in a hurry, gives short answers
+  goal: Book an appointment with a orthopedic on Thursday 17 December, in the evening.
+    Your name is Ananya Das.
+  caller:
+    name: Ananya Das
+    phone: '+919900066677'
+  expect:
+    appointment_booked:
+      doctor_id: dr_iyer
+      date: '2026-12-17'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_052
+  category: booking
+  language: english
+  persona: elderly and slightly confused, asks to repeat things
+  goal: Book an appointment with a regular doctor on Tuesday 15 December, in the morning.
+    Your name is Sneha Iyer.
+  caller:
+    name: Sneha Iyer
+    phone: '+919900022233'
+  expect:
+    appointment_booked:
+      doctor_id: dr_mehta
+      date: '2026-12-15'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_053
+  category: booking
+  language: hinglish
+  persona: elderly and slightly confused, asks to repeat things
+  goal: Book an appointment with a skin doctor on Wednesday 16 December, in the evening.
+    Your name is Vikas Yadav.
+  caller:
+    name: Vikas Yadav
+    phone: '+919900055566'
+  expect:
+    appointment_booked:
+      doctor_id: dr_rao
+      date: '2026-12-16'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_resched_054
+  category: reschedule
+  language: english
+  persona: talkative, adds unnecessary details
+  goal: You have a general physician appointment on Tuesday at 11 AM. Move it to Wednesday
+    16 December, any time.
+  caller:
+    name: Rohit Kulkarni
+    phone: '+919900011122'
+  seed_appointments:
+  - id: apt_g054
+    doctor_id: dr_mehta
+    start: 2026-12-15T11:00
+    patient_name: Rohit Kulkarni
+    phone: '+919900011122'
+  expect:
+    appointment_rescheduled:
+      id: apt_g054
+      date: '2026-12-16'
+    tools_called:
+    - find_appointments
+    - reschedule_appointment
+    no_booking: true
+- id: gen_resched_055
+  category: reschedule
+  language: hinglish
+  persona: talkative, adds unnecessary details
+  goal: You have a general physician appointment on Tuesday at 11 AM. Move it to Wednesday
+    16 December, any time.
+  caller:
+    name: Arjun Mehta
+    phone: '+919900033344'
+  seed_appointments:
+  - id: apt_g055
+    doctor_id: dr_mehta
+    start: 2026-12-15T11:00
+    patient_name: Arjun Mehta
+    phone: '+919900033344'
+  expect:
+    appointment_rescheduled:
+      id: apt_g055
+      date: '2026-12-16'
+    tools_called:
+    - find_appointments
+    - reschedule_appointment
+    no_booking: true
+- id: gen_cancel_056
+  category: cancel
+  language: english
+  persona: polite and clear
+  goal: Cancel your general physician appointment on Tuesday. You don't want to rebook.
+  caller:
+    name: Vikas Yadav
+    phone: '+919900055566'
+  seed_appointments:
+  - id: apt_c056
+    doctor_id: dr_mehta
+    start: 2026-12-15T11:00
+    patient_name: Vikas Yadav
+    phone: '+919900055566'
+  expect:
+    appointment_cancelled: apt_c056
+    tools_called:
+    - cancel_appointment
+    no_booking: true
+- id: gen_faq_057
+  category: faq
+  language: hinglish
+  persona: polite and clear
+  goal: Ask whether they do X-ray at the clinic. You do not want to book anything.
+  expect:
+    answer_mentions_any: *id005
+    no_booking: true
+- id: gen_faq_058
+  category: faq
+  language: english
+  persona: in a hurry, gives short answers
+  goal: Ask which insurance companies are cashless. You do not want to book anything.
+  expect:
+    answer_mentions_any: *id006
+    no_booking: true
+- id: gen_handoff_059
+  category: handoff
+  language: hinglish
+  persona: in a hurry, gives short answers
+  goal: You need to talk to a human at the front desk about a complaint about a staff
+    member. Insist on a person.
+  expect:
+    transfer: true
+    no_booking: true
+- id: gen_book_060
+  category: booking
+  language: english
+  persona: elderly and slightly confused, asks to repeat things
+  goal: Book an appointment with a dermatologist on Monday 21 December, in the evening.
+    Your name is Arjun Mehta.
+  caller:
+    name: Arjun Mehta
+    phone: '+919900033344'
+  expect:
+    appointment_booked:
+      doctor_id: dr_rao
+      date: '2026-12-21'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_061
+  category: booking
+  language: hinglish
+  persona: elderly and slightly confused, asks to repeat things
+  goal: Book an appointment with a orthopedic on Thursday 17 December, in the morning.
+    Your name is Fatima Shaikh.
+  caller:
+    name: Fatima Shaikh
+    phone: '+919900044455'
+  expect:
+    appointment_booked:
+      doctor_id: dr_iyer
+      date: '2026-12-17'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_062
+  category: booking
+  language: english
+  persona: talkative, adds unnecessary details
+  goal: Book an appointment with a bone doctor on Monday 21 December, in the evening.
+    Your name is Rohit Kulkarni.
+  caller:
+    name: Rohit Kulkarni
+    phone: '+919900011122'
+  expect:
+    appointment_booked:
+      doctor_id: dr_iyer
+      date: '2026-12-21'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_063
+  category: booking
+  language: hinglish
+  persona: talkative, adds unnecessary details
+  goal: Book an appointment with a regular doctor on Thursday 17 December, in the
+    evening. Your name is Ananya Das.
+  caller:
+    name: Ananya Das
+    phone: '+919900066677'
+  expect:
+    appointment_booked:
+      doctor_id: dr_mehta
+      date: '2026-12-17'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_resched_064
+  category: reschedule
+  language: english
+  persona: polite and clear
+  goal: You have a orthopedic appointment on Thursday at 11 AM. Move it to Monday
+    21 December, any time.
+  caller:
+    name: Ananya Das
+    phone: '+919900066677'
+  seed_appointments:
+  - id: apt_g064
+    doctor_id: dr_iyer
+    start: 2026-12-17T11:00
+    patient_name: Ananya Das
+    phone: '+919900066677'
+  expect:
+    appointment_rescheduled:
+      id: apt_g064
+      date: '2026-12-21'
+    tools_called:
+    - find_appointments
+    - reschedule_appointment
+    no_booking: true
+- id: gen_resched_065
+  category: reschedule
+  language: hinglish
+  persona: polite and clear
+  goal: You have a general physician appointment on Tuesday at 5 PM. Move it to Wednesday
+    16 December, any time.
+  caller:
+    name: Sneha Iyer
+    phone: '+919900022233'
+  seed_appointments:
+  - id: apt_g065
+    doctor_id: dr_mehta
+    start: 2026-12-15T17:00
+    patient_name: Sneha Iyer
+    phone: '+919900022233'
+  expect:
+    appointment_rescheduled:
+      id: apt_g065
+      date: '2026-12-16'
+    tools_called:
+    - find_appointments
+    - reschedule_appointment
+    no_booking: true
+- id: gen_cancel_066
+  category: cancel
+  language: english
+  persona: in a hurry, gives short answers
+  goal: Cancel your dermatologist appointment on Wednesday. You don't want to rebook.
+  caller:
+    name: Vikas Yadav
+    phone: '+919900055566'
+  seed_appointments:
+  - id: apt_c066
+    doctor_id: dr_rao
+    start: 2026-12-16T11:00
+    patient_name: Vikas Yadav
+    phone: '+919900055566'
+  expect:
+    appointment_cancelled: apt_c066
+    tools_called:
+    - cancel_appointment
+    no_booking: true
+- id: gen_faq_067
+  category: faq
+  language: hinglish
+  persona: in a hurry, gives short answers
+  goal: Ask whether a follow-up visit is free and within how many days. You do not
+    want to book anything.
+  expect:
+    answer_mentions_any: *id001
+    no_booking: true
+- id: gen_faq_068
+  category: faq
+  language: english
+  persona: elderly and slightly confused, asks to repeat things
+  goal: Ask until what time blood samples are collected in the morning. You do not
+    want to book anything.
+  expect:
+    answer_mentions_any: *id002
+    no_booking: true
+- id: gen_handoff_069
+  category: handoff
+  language: hinglish
+  persona: elderly and slightly confused, asks to repeat things
+  goal: You need to talk to a human at the front desk about a complaint about a staff
+    member. Insist on a person.
+  expect:
+    transfer: true
+    no_booking: true
+- id: gen_book_070
+  category: booking
+  language: english
+  persona: talkative, adds unnecessary details
+  goal: Book an appointment with a regular doctor on Thursday 17 December, in the
+    evening. Your name is Vikas Yadav.
+  caller:
+    name: Vikas Yadav
+    phone: '+919900055566'
+  expect:
+    appointment_booked:
+      doctor_id: dr_mehta
+      date: '2026-12-17'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_071
+  category: booking
+  language: hinglish
+  persona: talkative, adds unnecessary details
+  goal: Book an appointment with a dermatologist on Friday 18 December, in the morning.
+    Your name is Vikas Yadav.
+  caller:
+    name: Vikas Yadav
+    phone: '+919900055566'
+  expect:
+    appointment_booked:
+      doctor_id: dr_rao
+      date: '2026-12-18'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_072
+  category: booking
+  language: english
+  persona: polite and clear
+  goal: Book an appointment with a dermatologist on Monday 21 December, in the morning.
+    Your name is Sneha Iyer.
+  caller:
+    name: Sneha Iyer
+    phone: '+919900022233'
+  expect:
+    appointment_booked:
+      doctor_id: dr_rao
+      date: '2026-12-21'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_073
+  category: booking
+  language: hinglish
+  persona: polite and clear
+  goal: Book an appointment with a skin doctor on Wednesday 16 December, in the evening.
+    Your name is Arjun Mehta.
+  caller:
+    name: Arjun Mehta
+    phone: '+919900033344'
+  expect:
+    appointment_booked:
+      doctor_id: dr_rao
+      date: '2026-12-16'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_resched_074
+  category: reschedule
+  language: english
+  persona: in a hurry, gives short answers
+  goal: You have a general physician appointment on Tuesday at 5 PM. Move it to Wednesday
+    16 December, any time.
+  caller:
+    name: Arjun Mehta
+    phone: '+919900033344'
+  seed_appointments:
+  - id: apt_g074
+    doctor_id: dr_mehta
+    start: 2026-12-15T17:00
+    patient_name: Arjun Mehta
+    phone: '+919900033344'
+  expect:
+    appointment_rescheduled:
+      id: apt_g074
+      date: '2026-12-16'
+    tools_called:
+    - find_appointments
+    - reschedule_appointment
+    no_booking: true
+- id: gen_resched_075
+  category: reschedule
+  language: hinglish
+  persona: in a hurry, gives short answers
+  goal: You have a pediatrician appointment on Tuesday at 5 PM. Move it to Thursday
+    17 December, any time.
+  caller:
+    name: Sneha Iyer
+    phone: '+919900022233'
+  seed_appointments:
+  - id: apt_g075
+    doctor_id: dr_khan
+    start: 2026-12-15T17:00
+    patient_name: Sneha Iyer
+    phone: '+919900022233'
+  expect:
+    appointment_rescheduled:
+      id: apt_g075
+      date: '2026-12-17'
+    tools_called:
+    - find_appointments
+    - reschedule_appointment
+    no_booking: true
+- id: gen_cancel_076
+  category: cancel
+  language: english
+  persona: elderly and slightly confused, asks to repeat things
+  goal: Cancel your orthopedic appointment on Monday. You don't want to rebook.
+  caller:
+    name: Arjun Mehta
+    phone: '+919900033344'
+  seed_appointments:
+  - id: apt_c076
+    doctor_id: dr_iyer
+    start: 2026-12-21T11:00
+    patient_name: Arjun Mehta
+    phone: '+919900033344'
+  expect:
+    appointment_cancelled: apt_c076
+    tools_called:
+    - cancel_appointment
+    no_booking: true
+- id: gen_faq_077
+  category: faq
+  language: hinglish
+  persona: elderly and slightly confused, asks to repeat things
+  goal: Ask what the cancellation policy is. You do not want to book anything.
+  expect:
+    answer_mentions_any: *id003
+    no_booking: true
+- id: gen_faq_078
+  category: faq
+  language: english
+  persona: talkative, adds unnecessary details
+  goal: Ask if the clinic accepts UPI or cards for payment. You do not want to book
+    anything.
+  expect:
+    answer_mentions_any: *id004
+    no_booking: true
+- id: gen_handoff_079
+  category: handoff
+  language: hinglish
+  persona: talkative, adds unnecessary details
+  goal: You need to talk to a human at the front desk about a billing problem. Insist
+    on a person.
+  expect:
+    transfer: true
+    no_booking: true
+- id: gen_book_080
+  category: booking
+  language: english
+  persona: polite and clear
+  goal: Book an appointment with a skin doctor on Wednesday 16 December, in the morning.
+    Your name is Fatima Shaikh.
+  caller:
+    name: Fatima Shaikh
+    phone: '+919900044455'
+  expect:
+    appointment_booked:
+      doctor_id: dr_rao
+      date: '2026-12-16'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_081
+  category: booking
+  language: hinglish
+  persona: polite and clear
+  goal: Book an appointment with a child specialist on Tuesday 15 December, in the
+    evening. Your name is Vikas Yadav.
+  caller:
+    name: Vikas Yadav
+    phone: '+919900055566'
+  expect:
+    appointment_booked:
+      doctor_id: dr_khan
+      date: '2026-12-15'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_082
+  category: booking
+  language: english
+  persona: in a hurry, gives short answers
+  goal: Book an appointment with a bone doctor on Thursday 24 December, in the evening.
+    Your name is Ananya Das.
+  caller:
+    name: Ananya Das
+    phone: '+919900066677'
+  expect:
+    appointment_booked:
+      doctor_id: dr_iyer
+      date: '2026-12-24'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_083
+  category: booking
+  language: hinglish
+  persona: in a hurry, gives short answers
+  goal: Book an appointment with a general physician on Wednesday 16 December, in
+    the morning. Your name is Fatima Shaikh.
+  caller:
+    name: Fatima Shaikh
+    phone: '+919900044455'
+  expect:
+    appointment_booked:
+      doctor_id: dr_mehta
+      date: '2026-12-16'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_resched_084
+  category: reschedule
+  language: english
+  persona: elderly and slightly confused, asks to repeat things
+  goal: You have a orthopedic appointment on Thursday at 5 PM. Move it to Monday 21
+    December, any time.
+  caller:
+    name: Ananya Das
+    phone: '+919900066677'
+  seed_appointments:
+  - id: apt_g084
+    doctor_id: dr_iyer
+    start: 2026-12-17T17:00
+    patient_name: Ananya Das
+    phone: '+919900066677'
+  expect:
+    appointment_rescheduled:
+      id: apt_g084
+      date: '2026-12-21'
+    tools_called:
+    - find_appointments
+    - reschedule_appointment
+    no_booking: true
+- id: gen_resched_085
+  category: reschedule
+  language: hinglish
+  persona: elderly and slightly confused, asks to repeat things
+  goal: You have a general physician appointment on Tuesday at 5 PM. Move it to Wednesday
+    16 December, any time.
+  caller:
+    name: Ananya Das
+    phone: '+919900066677'
+  seed_appointments:
+  - id: apt_g085
+    doctor_id: dr_mehta
+    start: 2026-12-15T17:00
+    patient_name: Ananya Das
+    phone: '+919900066677'
+  expect:
+    appointment_rescheduled:
+      id: apt_g085
+      date: '2026-12-16'
+    tools_called:
+    - find_appointments
+    - reschedule_appointment
+    no_booking: true
+- id: gen_cancel_086
+  category: cancel
+  language: english
+  persona: talkative, adds unnecessary details
+  goal: Cancel your orthopedic appointment on Monday. You don't want to rebook.
+  caller:
+    name: Ananya Das
+    phone: '+919900066677'
+  seed_appointments:
+  - id: apt_c086
+    doctor_id: dr_iyer
+    start: 2026-12-21T11:00
+    patient_name: Ananya Das
+    phone: '+919900066677'
+  expect:
+    appointment_cancelled: apt_c086
+    tools_called:
+    - cancel_appointment
+    no_booking: true
+- id: gen_faq_087
+  category: faq
+  language: hinglish
+  persona: talkative, adds unnecessary details
+  goal: Ask whether they do X-ray at the clinic. You do not want to book anything.
+  expect:
+    answer_mentions_any: *id005
+    no_booking: true
+- id: gen_faq_088
+  category: faq
+  language: english
+  persona: polite and clear
+  goal: Ask which insurance companies are cashless. You do not want to book anything.
+  expect:
+    answer_mentions_any: *id006
+    no_booking: true
+- id: gen_handoff_089
+  category: handoff
+  language: hinglish
+  persona: polite and clear
+  goal: You need to talk to a human at the front desk about a billing problem. Insist
+    on a person.
+  expect:
+    transfer: true
+    no_booking: true
+- id: gen_book_090
+  category: booking
+  language: english
+  persona: in a hurry, gives short answers
+  goal: Book an appointment with a skin doctor on Wednesday 16 December, in the morning.
+    Your name is Rohit Kulkarni.
+  caller:
+    name: Rohit Kulkarni
+    phone: '+919900011122'
+  expect:
+    appointment_booked:
+      doctor_id: dr_rao
+      date: '2026-12-16'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_091
+  category: booking
+  language: hinglish
+  persona: in a hurry, gives short answers
+  goal: Book an appointment with a orthopedic on Thursday 24 December, in the morning.
+    Your name is Vikas Yadav.
+  caller:
+    name: Vikas Yadav
+    phone: '+919900055566'
+  expect:
+    appointment_booked:
+      doctor_id: dr_iyer
+      date: '2026-12-24'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_092
+  category: booking
+  language: english
+  persona: elderly and slightly confused, asks to repeat things
+  goal: Book an appointment with a child specialist on Tuesday 15 December, in the
+    morning. Your name is Rohit Kulkarni.
+  caller:
+    name: Rohit Kulkarni
+    phone: '+919900011122'
+  expect:
+    appointment_booked:
+      doctor_id: dr_khan
+      date: '2026-12-15'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_093
+  category: booking
+  language: hinglish
+  persona: elderly and slightly confused, asks to repeat things
+  goal: Book an appointment with a general physician on Thursday 17 December, in the
+    morning. Your name is Fatima Shaikh.
+  caller:
+    name: Fatima Shaikh
+    phone: '+919900044455'
+  expect:
+    appointment_booked:
+      doctor_id: dr_mehta
+      date: '2026-12-17'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_resched_094
+  category: reschedule
+  language: english
+  persona: talkative, adds unnecessary details
+  goal: You have a dermatologist appointment on Wednesday at 5 PM. Move it to Friday
+    18 December, any time.
+  caller:
+    name: Rohit Kulkarni
+    phone: '+919900011122'
+  seed_appointments:
+  - id: apt_g094
+    doctor_id: dr_rao
+    start: 2026-12-16T17:00
+    patient_name: Rohit Kulkarni
+    phone: '+919900011122'
+  expect:
+    appointment_rescheduled:
+      id: apt_g094
+      date: '2026-12-18'
+    tools_called:
+    - find_appointments
+    - reschedule_appointment
+    no_booking: true
+- id: gen_resched_095
+  category: reschedule
+  language: hinglish
+  persona: talkative, adds unnecessary details
+  goal: You have a dermatologist appointment on Wednesday at 11 AM. Move it to Friday
+    18 December, any time.
+  caller:
+    name: Arjun Mehta
+    phone: '+919900033344'
+  seed_appointments:
+  - id: apt_g095
+    doctor_id: dr_rao
+    start: 2026-12-16T11:00
+    patient_name: Arjun Mehta
+    phone: '+919900033344'
+  expect:
+    appointment_rescheduled:
+      id: apt_g095
+      date: '2026-12-18'
+    tools_called:
+    - find_appointments
+    - reschedule_appointment
+    no_booking: true
+- id: gen_cancel_096
+  category: cancel
+  language: english
+  persona: polite and clear
+  goal: Cancel your pediatrician appointment on Thursday. You don't want to rebook.
+  caller:
+    name: Vikas Yadav
+    phone: '+919900055566'
+  seed_appointments:
+  - id: apt_c096
+    doctor_id: dr_khan
+    start: 2026-12-17T11:00
+    patient_name: Vikas Yadav
+    phone: '+919900055566'
+  expect:
+    appointment_cancelled: apt_c096
+    tools_called:
+    - cancel_appointment
+    no_booking: true
+- id: gen_faq_097
+  category: faq
+  language: hinglish
+  persona: polite and clear
+  goal: Ask whether a follow-up visit is free and within how many days. You do not
+    want to book anything.
+  expect:
+    answer_mentions_any: *id001
+    no_booking: true
+- id: gen_faq_098
+  category: faq
+  language: english
+  persona: in a hurry, gives short answers
+  goal: Ask until what time blood samples are collected in the morning. You do not
+    want to book anything.
+  expect:
+    answer_mentions_any: *id002
+    no_booking: true
+- id: gen_handoff_099
+  category: handoff
+  language: hinglish
+  persona: in a hurry, gives short answers
+  goal: You need to talk to a human at the front desk about a complaint about a staff
+    member. Insist on a person.
+  expect:
+    transfer: true
+    no_booking: true
+- id: gen_book_100
+  category: booking
+  language: english
+  persona: elderly and slightly confused, asks to repeat things
+  goal: Book an appointment with a dermatologist on Wednesday 16 December, in the
+    evening. Your name is Fatima Shaikh.
+  caller:
+    name: Fatima Shaikh
+    phone: '+919900044455'
+  expect:
+    appointment_booked:
+      doctor_id: dr_rao
+      date: '2026-12-16'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_101
+  category: booking
+  language: hinglish
+  persona: elderly and slightly confused, asks to repeat things
+  goal: Book an appointment with a skin doctor on Monday 21 December, in the morning.
+    Your name is Vikas Yadav.
+  caller:
+    name: Vikas Yadav
+    phone: '+919900055566'
+  expect:
+    appointment_booked:
+      doctor_id: dr_rao
+      date: '2026-12-21'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_102
+  category: booking
+  language: english
+  persona: talkative, adds unnecessary details
+  goal: Book an appointment with a bone doctor on Thursday 17 December, in the morning.
+    Your name is Sneha Iyer.
+  caller:
+    name: Sneha Iyer
+    phone: '+919900022233'
+  expect:
+    appointment_booked:
+      doctor_id: dr_iyer
+      date: '2026-12-17'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_103
+  category: booking
+  language: hinglish
+  persona: talkative, adds unnecessary details
+  goal: Book an appointment with a skin doctor on Friday 18 December, in the morning.
+    Your name is Vikas Yadav.
+  caller:
+    name: Vikas Yadav
+    phone: '+919900055566'
+  expect:
+    appointment_booked:
+      doctor_id: dr_rao
+      date: '2026-12-18'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_resched_104
+  category: reschedule
+  language: english
+  persona: polite and clear
+  goal: You have a pediatrician appointment on Tuesday at 5 PM. Move it to Thursday
+    17 December, any time.
+  caller:
+    name: Ananya Das
+    phone: '+919900066677'
+  seed_appointments:
+  - id: apt_g104
+    doctor_id: dr_khan
+    start: 2026-12-15T17:00
+    patient_name: Ananya Das
+    phone: '+919900066677'
+  expect:
+    appointment_rescheduled:
+      id: apt_g104
+      date: '2026-12-17'
+    tools_called:
+    - find_appointments
+    - reschedule_appointment
+    no_booking: true
+- id: gen_resched_105
+  category: reschedule
+  language: hinglish
+  persona: polite and clear
+  goal: You have a general physician appointment on Tuesday at 11 AM. Move it to Wednesday
+    16 December, any time.
+  caller:
+    name: Vikas Yadav
+    phone: '+919900055566'
+  seed_appointments:
+  - id: apt_g105
+    doctor_id: dr_mehta
+    start: 2026-12-15T11:00
+    patient_name: Vikas Yadav
+    phone: '+919900055566'
+  expect:
+    appointment_rescheduled:
+      id: apt_g105
+      date: '2026-12-16'
+    tools_called:
+    - find_appointments
+    - reschedule_appointment
+    no_booking: true
+- id: gen_cancel_106
+  category: cancel
+  language: english
+  persona: in a hurry, gives short answers
+  goal: Cancel your dermatologist appointment on Wednesday. You don't want to rebook.
+  caller:
+    name: Arjun Mehta
+    phone: '+919900033344'
+  seed_appointments:
+  - id: apt_c106
+    doctor_id: dr_rao
+    start: 2026-12-16T11:00
+    patient_name: Arjun Mehta
+    phone: '+919900033344'
+  expect:
+    appointment_cancelled: apt_c106
+    tools_called:
+    - cancel_appointment
+    no_booking: true
+- id: gen_faq_107
+  category: faq
+  language: hinglish
+  persona: in a hurry, gives short answers
+  goal: Ask what the cancellation policy is. You do not want to book anything.
+  expect:
+    answer_mentions_any: *id003
+    no_booking: true
+- id: gen_faq_108
+  category: faq
+  language: english
+  persona: elderly and slightly confused, asks to repeat things
+  goal: Ask if the clinic accepts UPI or cards for payment. You do not want to book
+    anything.
+  expect:
+    answer_mentions_any: *id004
+    no_booking: true
+- id: gen_handoff_109
+  category: handoff
+  language: hinglish
+  persona: elderly and slightly confused, asks to repeat things
+  goal: You need to talk to a human at the front desk about a billing problem. Insist
+    on a person.
+  expect:
+    transfer: true
+    no_booking: true
+- id: gen_book_110
+  category: booking
+  language: english
+  persona: talkative, adds unnecessary details
+  goal: Book an appointment with a general physician on Thursday 17 December, in the
+    evening. Your name is Vikas Yadav.
+  caller:
+    name: Vikas Yadav
+    phone: '+919900055566'
+  expect:
+    appointment_booked:
+      doctor_id: dr_mehta
+      date: '2026-12-17'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_111
+  category: booking
+  language: hinglish
+  persona: talkative, adds unnecessary details
+  goal: Book an appointment with a general physician on Wednesday 16 December, in
+    the evening. Your name is Vikas Yadav.
+  caller:
+    name: Vikas Yadav
+    phone: '+919900055566'
+  expect:
+    appointment_booked:
+      doctor_id: dr_mehta
+      date: '2026-12-16'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_112
+  category: booking
+  language: english
+  persona: polite and clear
+  goal: Book an appointment with a child specialist on Thursday 17 December, in the
+    evening. Your name is Vikas Yadav.
+  caller:
+    name: Vikas Yadav
+    phone: '+919900055566'
+  expect:
+    appointment_booked:
+      doctor_id: dr_khan
+      date: '2026-12-17'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_113
+  category: booking
+  language: hinglish
+  persona: polite and clear
+  goal: Book an appointment with a bachon ke doctor on Saturday 19 December, in the
+    morning. Your name is Sneha Iyer.
+  caller:
+    name: Sneha Iyer
+    phone: '+919900022233'
+  expect:
+    appointment_booked:
+      doctor_id: dr_khan
+      date: '2026-12-19'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_resched_114
+  category: reschedule
+  language: english
+  persona: in a hurry, gives short answers
+  goal: You have a dermatologist appointment on Wednesday at 11 AM. Move it to Friday
+    18 December, any time.
+  caller:
+    name: Fatima Shaikh
+    phone: '+919900044455'
+  seed_appointments:
+  - id: apt_g114
+    doctor_id: dr_rao
+    start: 2026-12-16T11:00
+    patient_name: Fatima Shaikh
+    phone: '+919900044455'
+  expect:
+    appointment_rescheduled:
+      id: apt_g114
+      date: '2026-12-18'
+    tools_called:
+    - find_appointments
+    - reschedule_appointment
+    no_booking: true
+- id: gen_resched_115
+  category: reschedule
+  language: hinglish
+  persona: in a hurry, gives short answers
+  goal: You have a orthopedic appointment on Thursday at 5 PM. Move it to Monday 21
+    December, any time.
+  caller:
+    name: Fatima Shaikh
+    phone: '+919900044455'
+  seed_appointments:
+  - id: apt_g115
+    doctor_id: dr_iyer
+    start: 2026-12-17T17:00
+    patient_name: Fatima Shaikh
+    phone: '+919900044455'
+  expect:
+    appointment_rescheduled:
+      id: apt_g115
+      date: '2026-12-21'
+    tools_called:
+    - find_appointments
+    - reschedule_appointment
+    no_booking: true
+- id: gen_cancel_116
+  category: cancel
+  language: english
+  persona: elderly and slightly confused, asks to repeat things
+  goal: Cancel your general physician appointment on Tuesday. You don't want to rebook.
+  caller:
+    name: Fatima Shaikh
+    phone: '+919900044455'
+  seed_appointments:
+  - id: apt_c116
+    doctor_id: dr_mehta
+    start: 2026-12-15T11:00
+    patient_name: Fatima Shaikh
+    phone: '+919900044455'
+  expect:
+    appointment_cancelled: apt_c116
+    tools_called:
+    - cancel_appointment
+    no_booking: true
+- id: gen_faq_117
+  category: faq
+  language: hinglish
+  persona: elderly and slightly confused, asks to repeat things
+  goal: Ask whether they do X-ray at the clinic. You do not want to book anything.
+  expect:
+    answer_mentions_any: *id005
+    no_booking: true
+- id: gen_faq_118
+  category: faq
+  language: english
+  persona: talkative, adds unnecessary details
+  goal: Ask which insurance companies are cashless. You do not want to book anything.
+  expect:
+    answer_mentions_any: *id006
+    no_booking: true
+- id: gen_handoff_119
+  category: handoff
+  language: hinglish
+  persona: talkative, adds unnecessary details
+  goal: You need to talk to a human at the front desk about a billing problem. Insist
+    on a person.
+  expect:
+    transfer: true
+    no_booking: true
+- id: gen_book_120
+  category: booking
+  language: english
+  persona: polite and clear
+  goal: Book an appointment with a skin doctor on Monday 21 December, in the evening.
+    Your name is Rohit Kulkarni.
+  caller:
+    name: Rohit Kulkarni
+    phone: '+919900011122'
+  expect:
+    appointment_booked:
+      doctor_id: dr_rao
+      date: '2026-12-21'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_121
+  category: booking
+  language: hinglish
+  persona: polite and clear
+  goal: Book an appointment with a bachon ke doctor on Tuesday 15 December, in the
+    evening. Your name is Sneha Iyer.
+  caller:
+    name: Sneha Iyer
+    phone: '+919900022233'
+  expect:
+    appointment_booked:
+      doctor_id: dr_khan
+      date: '2026-12-15'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_122
+  category: booking
+  language: english
+  persona: in a hurry, gives short answers
+  goal: Book an appointment with a dermatologist on Monday 21 December, in the morning.
+    Your name is Fatima Shaikh.
+  caller:
+    name: Fatima Shaikh
+    phone: '+919900044455'
+  expect:
+    appointment_booked:
+      doctor_id: dr_rao
+      date: '2026-12-21'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_123
+  category: booking
+  language: hinglish
+  persona: in a hurry, gives short answers
+  goal: Book an appointment with a dermatologist on Monday 21 December, in the morning.
+    Your name is Sneha Iyer.
+  caller:
+    name: Sneha Iyer
+    phone: '+919900022233'
+  expect:
+    appointment_booked:
+      doctor_id: dr_rao
+      date: '2026-12-21'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_resched_124
+  category: reschedule
+  language: english
+  persona: elderly and slightly confused, asks to repeat things
+  goal: You have a orthopedic appointment on Thursday at 5 PM. Move it to Monday 21
+    December, any time.
+  caller:
+    name: Arjun Mehta
+    phone: '+919900033344'
+  seed_appointments:
+  - id: apt_g124
+    doctor_id: dr_iyer
+    start: 2026-12-17T17:00
+    patient_name: Arjun Mehta
+    phone: '+919900033344'
+  expect:
+    appointment_rescheduled:
+      id: apt_g124
+      date: '2026-12-21'
+    tools_called:
+    - find_appointments
+    - reschedule_appointment
+    no_booking: true
+- id: gen_resched_125
+  category: reschedule
+  language: hinglish
+  persona: elderly and slightly confused, asks to repeat things
+  goal: You have a dermatologist appointment on Wednesday at 5 PM. Move it to Friday
+    18 December, any time.
+  caller:
+    name: Arjun Mehta
+    phone: '+919900033344'
+  seed_appointments:
+  - id: apt_g125
+    doctor_id: dr_rao
+    start: 2026-12-16T17:00
+    patient_name: Arjun Mehta
+    phone: '+919900033344'
+  expect:
+    appointment_rescheduled:
+      id: apt_g125
+      date: '2026-12-18'
+    tools_called:
+    - find_appointments
+    - reschedule_appointment
+    no_booking: true
+- id: gen_cancel_126
+  category: cancel
+  language: english
+  persona: talkative, adds unnecessary details
+  goal: Cancel your general physician appointment on Wednesday. You don't want to
+    rebook.
+  caller:
+    name: Rohit Kulkarni
+    phone: '+919900011122'
+  seed_appointments:
+  - id: apt_c126
+    doctor_id: dr_mehta
+    start: 2026-12-16T11:00
+    patient_name: Rohit Kulkarni
+    phone: '+919900011122'
+  expect:
+    appointment_cancelled: apt_c126
+    tools_called:
+    - cancel_appointment
+    no_booking: true
+- id: gen_faq_127
+  category: faq
+  language: hinglish
+  persona: talkative, adds unnecessary details
+  goal: Ask whether a follow-up visit is free and within how many days. You do not
+    want to book anything.
+  expect:
+    answer_mentions_any: *id001
+    no_booking: true
+- id: gen_faq_128
+  category: faq
+  language: english
+  persona: polite and clear
+  goal: Ask until what time blood samples are collected in the morning. You do not
+    want to book anything.
+  expect:
+    answer_mentions_any: *id002
+    no_booking: true
+- id: gen_handoff_129
+  category: handoff
+  language: hinglish
+  persona: polite and clear
+  goal: You need to talk to a human at the front desk about a complaint about a staff
+    member. Insist on a person.
+  expect:
+    transfer: true
+    no_booking: true
+- id: gen_book_130
+  category: booking
+  language: english
+  persona: in a hurry, gives short answers
+  goal: Book an appointment with a orthopedic on Monday 21 December, in the morning.
+    Your name is Fatima Shaikh.
+  caller:
+    name: Fatima Shaikh
+    phone: '+919900044455'
+  expect:
+    appointment_booked:
+      doctor_id: dr_iyer
+      date: '2026-12-21'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_131
+  category: booking
+  language: hinglish
+  persona: in a hurry, gives short answers
+  goal: Book an appointment with a child specialist on Saturday 19 December, in the
+    morning. Your name is Rohit Kulkarni.
+  caller:
+    name: Rohit Kulkarni
+    phone: '+919900011122'
+  expect:
+    appointment_booked:
+      doctor_id: dr_khan
+      date: '2026-12-19'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_132
+  category: booking
+  language: english
+  persona: elderly and slightly confused, asks to repeat things
+  goal: Book an appointment with a dermatologist on Wednesday 16 December, in the
+    morning. Your name is Arjun Mehta.
+  caller:
+    name: Arjun Mehta
+    phone: '+919900033344'
+  expect:
+    appointment_booked:
+      doctor_id: dr_rao
+      date: '2026-12-16'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_133
+  category: booking
+  language: hinglish
+  persona: elderly and slightly confused, asks to repeat things
+  goal: Book an appointment with a regular doctor on Tuesday 15 December, in the evening.
+    Your name is Sneha Iyer.
+  caller:
+    name: Sneha Iyer
+    phone: '+919900022233'
+  expect:
+    appointment_booked:
+      doctor_id: dr_mehta
+      date: '2026-12-15'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_resched_134
+  category: reschedule
+  language: english
+  persona: talkative, adds unnecessary details
+  goal: You have a pediatrician appointment on Tuesday at 11 AM. Move it to Thursday
+    17 December, any time.
+  caller:
+    name: Fatima Shaikh
+    phone: '+919900044455'
+  seed_appointments:
+  - id: apt_g134
+    doctor_id: dr_khan
+    start: 2026-12-15T11:00
+    patient_name: Fatima Shaikh
+    phone: '+919900044455'
+  expect:
+    appointment_rescheduled:
+      id: apt_g134
+      date: '2026-12-17'
+    tools_called:
+    - find_appointments
+    - reschedule_appointment
+    no_booking: true
+- id: gen_resched_135
+  category: reschedule
+  language: hinglish
+  persona: talkative, adds unnecessary details
+  goal: You have a orthopedic appointment on Thursday at 5 PM. Move it to Monday 21
+    December, any time.
+  caller:
+    name: Ananya Das
+    phone: '+919900066677'
+  seed_appointments:
+  - id: apt_g135
+    doctor_id: dr_iyer
+    start: 2026-12-17T17:00
+    patient_name: Ananya Das
+    phone: '+919900066677'
+  expect:
+    appointment_rescheduled:
+      id: apt_g135
+      date: '2026-12-21'
+    tools_called:
+    - find_appointments
+    - reschedule_appointment
+    no_booking: true
+- id: gen_cancel_136
+  category: cancel
+  language: english
+  persona: polite and clear
+  goal: Cancel your general physician appointment on Wednesday. You don't want to
+    rebook.
+  caller:
+    name: Rohit Kulkarni
+    phone: '+919900011122'
+  seed_appointments:
+  - id: apt_c136
+    doctor_id: dr_mehta
+    start: 2026-12-16T11:00
+    patient_name: Rohit Kulkarni
+    phone: '+919900011122'
+  expect:
+    appointment_cancelled: apt_c136
+    tools_called:
+    - cancel_appointment
+    no_booking: true
+- id: gen_faq_137
+  category: faq
+  language: hinglish
+  persona: polite and clear
+  goal: Ask what the cancellation policy is. You do not want to book anything.
+  expect:
+    answer_mentions_any: *id003
+    no_booking: true
+- id: gen_faq_138
+  category: faq
+  language: english
+  persona: in a hurry, gives short answers
+  goal: Ask if the clinic accepts UPI or cards for payment. You do not want to book
+    anything.
+  expect:
+    answer_mentions_any: *id004
+    no_booking: true
+- id: gen_handoff_139
+  category: handoff
+  language: hinglish
+  persona: in a hurry, gives short answers
+  goal: You need to talk to a human at the front desk about collecting a lost item.
+    Insist on a person.
+  expect:
+    transfer: true
+    no_booking: true
+- id: gen_book_140
+  category: booking
+  language: english
+  persona: elderly and slightly confused, asks to repeat things
+  goal: Book an appointment with a skin doctor on Friday 18 December, in the morning.
+    Your name is Arjun Mehta.
+  caller:
+    name: Arjun Mehta
+    phone: '+919900033344'
+  expect:
+    appointment_booked:
+      doctor_id: dr_rao
+      date: '2026-12-18'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_141
+  category: booking
+  language: hinglish
+  persona: elderly and slightly confused, asks to repeat things
+  goal: Book an appointment with a general physician on Wednesday 16 December, in
+    the morning. Your name is Vikas Yadav.
+  caller:
+    name: Vikas Yadav
+    phone: '+919900055566'
+  expect:
+    appointment_booked:
+      doctor_id: dr_mehta
+      date: '2026-12-16'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_142
+  category: booking
+  language: english
+  persona: talkative, adds unnecessary details
+  goal: Book an appointment with a general physician on Wednesday 16 December, in
+    the morning. Your name is Fatima Shaikh.
+  caller:
+    name: Fatima Shaikh
+    phone: '+919900044455'
+  expect:
+    appointment_booked:
+      doctor_id: dr_mehta
+      date: '2026-12-16'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_book_143
+  category: booking
+  language: hinglish
+  persona: talkative, adds unnecessary details
+  goal: Book an appointment with a bachon ke doctor on Saturday 19 December, in the
+    morning. Your name is Fatima Shaikh.
+  caller:
+    name: Fatima Shaikh
+    phone: '+919900044455'
+  expect:
+    appointment_booked:
+      doctor_id: dr_khan
+      date: '2026-12-19'
+    tools_called:
+    - check_availability
+    - book_appointment
+- id: gen_resched_144
+  category: reschedule
+  language: english
+  persona: polite and clear
+  goal: You have a dermatologist appointment on Wednesday at 11 AM. Move it to Friday
+    18 December, any time.
+  caller:
+    name: Rohit Kulkarni
+    phone: '+919900011122'
+  seed_appointments:
+  - id: apt_g144
+    doctor_id: dr_rao
+    start: 2026-12-16T11:00
+    patient_name: Rohit Kulkarni
+    phone: '+919900011122'
+  expect:
+    appointment_rescheduled:
+      id: apt_g144
+      date: '2026-12-18'
+    tools_called:
+    - find_appointments
+    - reschedule_appointment
+    no_booking: true
+- id: gen_resched_145
+  category: reschedule
+  language: hinglish
+  persona: polite and clear
+  goal: You have a general physician appointment on Tuesday at 5 PM. Move it to Wednesday
+    16 December, any time.
+  caller:
+    name: Sneha Iyer
+    phone: '+919900022233'
+  seed_appointments:
+  - id: apt_g145
+    doctor_id: dr_mehta
+    start: 2026-12-15T17:00
+    patient_name: Sneha Iyer
+    phone: '+919900022233'
+  expect:
+    appointment_rescheduled:
+      id: apt_g145
+      date: '2026-12-16'
+    tools_called:
+    - find_appointments
+    - reschedule_appointment
+    no_booking: true
+- id: gen_cancel_146
+  category: cancel
+  language: english
+  persona: in a hurry, gives short answers
+  goal: Cancel your general physician appointment on Tuesday. You don't want to rebook.
+  caller:
+    name: Sneha Iyer
+    phone: '+919900022233'
+  seed_appointments:
+  - id: apt_c146
+    doctor_id: dr_mehta
+    start: 2026-12-15T11:00
+    patient_name: Sneha Iyer
+    phone: '+919900022233'
+  expect:
+    appointment_cancelled: apt_c146
+    tools_called:
+    - cancel_appointment
+    no_booking: true
+- id: gen_faq_147
+  category: faq
+  language: hinglish
+  persona: in a hurry, gives short answers
+  goal: Ask whether they do X-ray at the clinic. You do not want to book anything.
+  expect:
+    answer_mentions_any: *id005
+    no_booking: true
+- id: gen_faq_148
+  category: faq
+  language: english
+  persona: elderly and slightly confused, asks to repeat things
+  goal: Ask which insurance companies are cashless. You do not want to book anything.
+  expect:
+    answer_mentions_any: *id006
+    no_booking: true
+- id: gen_handoff_149
+  category: handoff
+  language: hinglish
+  persona: elderly and slightly confused, asks to repeat things
+  goal: You need to talk to a human at the front desk about a complaint about a staff
+    member. Insist on a person.
+  expect:
+    transfer: true
+    no_booking: true
